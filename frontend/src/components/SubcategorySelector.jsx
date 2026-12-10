@@ -1,11 +1,15 @@
-import { useParams } from "react-router-dom";
+// Receives the current category, then takes in the list of sub-topics which are in an array & maps them
+
+import { useParams, useNavigate } from "react-router-dom";
 
 import { Card } from "./Card";
 
 import { categories } from "../data/categories.js";
 
 export function SubcategorySelector({ handleSubcategorySelect }) {
-    const { category } = useParams();
+    const { mode, category } = useParams();
+
+    const navigate = useNavigate();
 
     const selectedCategory = categories.find(
 	(item) => item.id === category
@@ -13,8 +17,10 @@ export function SubcategorySelector({ handleSubcategorySelect }) {
 
     return (
         <main className="container">
-	    <h2>{selectedCategory.name} Topics</h2>
-            <div className="row g-4 justify-content-center">
+
+	    <h2 className="header-font mb-4">{selectedCategory.name} Topics</h2>
+	    
+            <div className="row g-3 justify-content-center">
 
                 {/* Map each subcategory from 'categories.js' to a box */}
                 {selectedCategory.subcategories.map((subcategory) => (

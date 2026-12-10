@@ -18,14 +18,20 @@ export function Flashcard({ question, setCurrentQuestionIndex }) {
 		    <div className="flashcard-inner">
 
 			<div className="flashcard-front">
-			    <Card className="flashcard-question">
-				<h2>{question.question}</h2>
+			    <Card className="flashcard-question question-card">
+				<div>
+				    <h3>Question</h3>
+				    <h2>{question.question}</h2>
+				</div>
 			    </Card>
 			</div>
 
 			<div className="flashcard-back">
 			    <Card className="flashcard-question">
-				<h2>{question.answer}</h2>
+				<div>
+				    <h3>Answer</h3>
+				    <h2>{question.answer}</h2>
+				</div>
 			    </Card>
 			</div>
 

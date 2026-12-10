@@ -45,13 +45,13 @@ export function TextInput({ question, setCurrentQuestionIndex }) {
 		<div className="textinput-question">
 		    <Card
 			key={submissionCount}
-			className={
+			className={`question-card ${ 
 			    correct === null
 				? ""
 				: correct
 				    ? "correctAnswer"
 				    : "incorrectAnswer"
-		    }>
+			    }`}>
 			<h2 className="pt-4">{question.question}</h2>
 
 			<form className="input-div" onSubmit={handleSubmit}>

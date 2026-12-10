@@ -2,6 +2,81 @@
 /**************************************** components ****************************************/
 /********************************************************************************************/
 
+/******************************* Card *******************************/
+
+.custom-card {
+    width: 100%;
+    padding: 1.5rem;
+
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 60px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Make the questions 'Card' more rounded, keep the category/subcategory shape less rounded */
+.question-card {
+    border-radius: 100px;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.custom-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.15);
+
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.15);
+}
+
+
+/******************************* CategorySelector.jsx *******************************/
+
+.category-card {
+    width: 13rem;
+}
+
+.category-card .custom-card {
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.category-name {
+    font-weight: bold;
+    font-size: var(--lmedium);
+}
+
+
+/******************************* Footer.jsx *******************************/
+
+.footer {
+    background-color: var(--primary); /* background colour of Footer */
+    color: black;                     /* text colour */
+    padding: var(--medium);           /* 1rem -> vertical spacing; 1rem -> horizontal spacing */
+    margin-top: auto;                 /* automatically adjust the height of this */
+
+    font-weight: bold;
+}
+
+.footer-content {
+    display: flex;                   /* convert elements to flex */
+    justify-content: space-between;  /* controls how flex items are positioned on the main axis
+                                        i.e. places them horizontally */
+    align-items: center;             /* centers vertically */ 
+}
+
+
 /******************************* Navbar *******************************/
 
 .custom-navbar {
@@ -16,7 +91,7 @@
     border-radius: 999px;
 
     width: fit-content;
-    margin: 2rem auto;
+    margin: 1rem auto;
     padding: 0.75rem 2rem;
 
     font-weight: bold;
@@ -43,72 +118,23 @@
     transform: translateY(-1px) scale(1.2);
 }
 
-/******************************* Card *******************************/
 
-.custom-card {
-    width: 100%;
-    padding: 1.5rem;
+/******************************* QuestionSelector *******************************/
 
-    background-color: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-
-    cursor: pointer;
-    transition: 0.3s ease;
+/* Gap between 'topic completed' header & top of card */
+.topic-completed {
+    margin-top: 1rem;
 }
 
-.card-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
+/* Font change & slight increase in size for all 'headers' */
+.header-font {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+
+    margin-top: 0;
+    margin-bottom: 1rem;
 }
 
-.custom-card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 0 15px rgba(255, 140, 0, 0.15);
-
-    transform: translateY(-3px);
-    border-color: var(--primary);
-    box-shadow: 0 0 15px rgba(255, 140, 0, 0.15);
-}
-
-/******************************* Footer.jsx *******************************/
-
-.footer {
-    background-color: var(--primary); /* background colour of Footer */
-    color: black;                     /* text colour */
-    padding: var(--medium);           /* 1rem -> vertical spacing; 1rem -> horizontal spacing */
-    margin-top: auto;                 /* automatically adjust the height of this */
-
-    font-weight: bold;
-}
-
-.footer-content {
-    display: flex;                   /* convert elements to flex */
-    justify-content: space-between;  /* controls how flex items are positioned on the main axis
-                                        i.e. places them horizontally */
-    align-items: center;             /* centers vertically */ 
-}
-
-/******************************* CategorySelector.jsx *******************************/
-
-.category-card {
-    width: 13rem;
-}
-
-.category-card .custom-card {
-    aspect-ratio: 1 / 1;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.category-name {
-    font-weight: bold;
-    font-size: var(--lmedium);
-}
 
 /*******************************************************************************************/
 /************************************ components/manage ************************************/
@@ -120,12 +146,50 @@
 /*********************************** components/practice ***********************************/
 /*******************************************************************************************/
 
+/****************************************** Feedback *****************************************/
+
+/* Flashes the Card red or green depending on if the answer is right or wrong */
+.custom-card.correctAnswer {
+    animation: flashGreen 1.25s ease;
+}
+
+.custom-card.incorrectAnswer {
+    animation: flashRed 1.25s ease;
+}
+
+@keyframes flashGreen {
+    0% {
+        background-color: #28a745;
+    }
+    100% {
+        background-color: #2b2a30;
+    }
+}
+
+@keyframes flashRed {
+    0% {
+        background-color: #dc3545;
+    }
+    100% {
+        background-color: #2b2a30;
+    }
+}
+
 
 /****************************************** Flashcard *****************************************/
 
 .flashcard-question {
     width: 100%;
     height: 25rem;
+    position: relative;
+}
+
+/* Force 'Question' & 'Answer' words to the top */
+.flashcard-question h3{
+    position: absolute;
+    top: 2.5rem;
+    left: 3rem;
+    color: var(--primary);
 }
 
 /* Center the question & answer */
@@ -176,7 +240,8 @@
     box-sizing: border-box;
 }
 
-/****************************************** KeybindingQuestion *****************************************/
+
+/****************************************** KeybindingInput *****************************************/
 
 .keybinding-card {
     width: 100%;
@@ -191,63 +256,50 @@
 }
 
 
-/****************************************** Feedback *****************************************/
+/****************************************** Progress *****************************************/
 
-/* Flashes the Card red or green depending on if the answer is right or wrong */
-.custom-card.correctAnswer {
-    animation: flashGreen 1.25s ease;
+.progress-wrapper {
+    max-width: 580px;
+    margin: 0 auto 24px;
 }
 
-.custom-card.incorrectAnswer {
-    animation: flashRed 1.25s ease;
+.progress-info {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #e5e5e5;
+    font-weight: 500;
 }
 
-@keyframes flashGreen {
-    0% {
-        background-color: #28a745;
-    }
-    100% {
-        background-color: #2b2a30;
-    }
-}
-
-@keyframes flashRed {
-    0% {
-        background-color: #dc3545;
-    }
-    100% {
-        background-color: #2b2a30;
-    }
-}
-
-
-/****************************************** Feedback *****************************************/
-
-.press-keys {
-    position: fixed;
-    bottom: 65px; /* Keeps it above footer */
+.progress-info span:first-child {
+    position: absolute;
     left: 50%;
     transform: translateX(-50%);
-
-    width: 90%;
-    text-align: center;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    z-index: 100;
 }
 
-.press-keys h4 {
-    margin: 0.25rem;
+.progress-percentage {
+    color: #f7941d;
+    font-weight: 700;
 }
 
-/*******************************************************************************************/
-/****************************************** pages/ *****************************************/
-/*******************************************************************************************/
+.progress-track {
+    height: 9px;
+    background: #3a3a3f;
+    border-radius: 20px;
+    overflow: hidden;
+}
 
-/****************************************** Manage *****************************************/
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f7941d, #ffb347);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/****************************************** Buttons *****************************************/
 
 /* Place submit button next to input box */
 .input-div {
@@ -276,6 +328,7 @@
 /* Shared button styling */
 .add-topic-button,
 .next-question-button,
+.next-topic-button,
 .delete-topic-button,
 .submit-text-button {
     display: flex;
@@ -289,7 +342,8 @@
 
 /* Add Topic & Next Question */
 .add-topic-button,
-.next-question-button {
+.next-question-button,
+.next-topic-button {
     background-color: var(--primary);
     color: var(--background);
     border: 1px solid var(--background);
@@ -305,12 +359,30 @@
 }
 
 /* Center next question button & add a gap */
-.next-question-button {
+.next-question-button,
+.next-topic-button {
     margin: 1rem auto 0;
 }
 
 /* Delete Topic */
 .delete-topic-button {
+		    <div className="row justify-content-center">
+			<div className="col-md-8">
+
+			    <button
+				className="next-topic-button"
+				onClick={handleNextTopic}
+			    >
+				Next Topic
+			    </button>
+
+			    <Card>
+
+				<h2 className="topic-completed">Topic completed</h2>
+
+
+			    </Card>
+			</div>
     background-color: transparent;
     color: #FF4545;
     border: 1px solid #FF4545;
@@ -318,7 +390,8 @@
 
 /* Add Topic & Next Question hover */
 .add-topic-button:hover,
-.next-question-button:hover {
+.next-question-button:hover,
+.next-topic-button:hover {
     box-shadow: 0 0 12px rgba(255, 146, 43, 0.3);
 }
 
@@ -335,6 +408,7 @@
 /* Shared hover animation */
 .add-topic-button:hover,
 .next-question-button:hover,
+.next-topic-button:hover, 
 .delete-topic-button:hover,
 .submit-text-button:hover {
     transform: translateY(-3px);
@@ -343,6 +417,7 @@
 /* Shared click animation */
 .add-topic-button:active,
 .next-question-button:active,
+.next-topic-button:active,
 .delete-topic-button:active,
 .submit-text-button:active {
     transform: scale(0.95);

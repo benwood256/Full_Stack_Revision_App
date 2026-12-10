@@ -1,4 +1,4 @@
-// takes in the list of topics (& sub-topics) which are in an array from ../data/categories.js & maps them
+// takes in the list of topics which are in an array from ../data/categories.js & maps them
 
 import { Card } from "./Card";
 
@@ -8,8 +8,10 @@ export function CategorySelector({ handleCategorySelect }) {
     
     // both manage & practice have a function 'handleSelect' which retrieves the category
     return (
-        <main className="container pb-5">
-            <div className="row g-4 justify-content-center">
+        <main className="container">
+
+	    <h2 className="header-font mb-4">Select a Category</h2>
+            <div className="row g-3 justify-content-center">
 
                 {/* Map each category from 'categories.js' to a box */}
                 {categories.map((category) => (

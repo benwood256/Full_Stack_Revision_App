@@ -24,48 +24,49 @@ export function KeybindingInput({ question, setCurrentQuestionIndex }) {
 
     // function that takes the keys pressed & stores them in an array
     // the return statements are required, otherwise it would still run the setPressKeys function, after the statement
-    const detectKeyDown = (event) => {
-
-	// remove single key press
-	if (event.key === "Backspace" || event.key === "Delete") {
-	    setPressedKeys((previousKeys) => 
-		previousKeys.slice(0, -1) // creates a new array without the last added item
-	    );
-	    return;
-	}
-	// remove all keys
-	else if (event.key === "Escape") {
-	    setPressedKeys([]);
-	    return;
-	}
-	// space bar is invisble otherwise, so manually add the word (i.e. spacebar appears as " " on the screen)
-	else if (event.key === " ") {
-            setPressedKeys((previousKeys) => [
-		...previousKeys,
-		"spacebar"
-	    ]); 
-	    return;
-	}
-
-	setPressedKeys((previousKeys) => [
-	    ...previousKeys,
-	    event.key.toLowerCase()
-	]);
-    };
-
 
     // sitting & waiting for keys to be pressed
     useEffect(() => {
+	const detectKeyDown = (event) => {
+
+	    // remove single key press
+	    if (event.key === "Backspace" || event.key === "Delete") {
+		setPressedKeys((previousKeys) => 
+		    previousKeys.slice(0, -1) // creates a new array without the last added item
+		);
+		return;
+	    }
+	    // remove all keys
+	    else if (event.key === "Escape") {
+		setPressedKeys([]);
+		return;
+	    }
+	    // space bar is invisble otherwise, so manually add the word (i.e. spacebar appears as " " on the screen)
+	    else if (event.key === " ") {
+		setPressedKeys((previousKeys) => [
+		    ...previousKeys,
+		    "spacebar"
+		]); 
+		return;
+	    }
+
+	    setPressedKeys((previousKeys) => [
+		...previousKeys,
+		event.key.toLowerCase()
+	    ]);
+	};
+
 	document.addEventListener('keydown', detectKeyDown);
 	
 	return () => {
 	    document.removeEventListener('keydown', detectKeyDown);
 	};
-    }, []);
+    }, [correct]);
 
     // check if answer is correct
     useEffect(() => {
-	if (pressedKeys.length !== question.answer.length) return;
+
+	if (pressedKeys.length < question.answer.length) return;
 
 	const isCorrect = keybindChecker(pressedKeys, question.answer);
 
@@ -75,6 +76,7 @@ export function KeybindingInput({ question, setCurrentQuestionIndex }) {
 
     // handle incorrect answers
     useEffect(() => {
+
 	if (correct !== false) return;
 
 	const timer = setTimeout(() => {
@@ -93,7 +95,7 @@ export function KeybindingInput({ question, setCurrentQuestionIndex }) {
 		<div className="keybinding-question">
 
 		    <Card
-			className={`keybinding-card ${
+			className={`keybinding-card question-card ${
 			    correct === null
 				? ""
 				: correct
@@ -106,13 +108,13 @@ export function KeybindingInput({ question, setCurrentQuestionIndex }) {
 
 		    </Card>
 
-		    <div className="press-keys">
-			<h4>Pressed Keys:</h4>
-			<br></br>
-			<h4><b><i>{pressedKeys.length === 0 ?
-				"enter a key" :
-				pressedKeys.join(' + ')}</i></b></h4>
-		    </div>
+			<div className="press-keys">
+			    <br></br>
+			    <h4>Pressed Keys:</h4>
+			    <h4><b><i>{pressedKeys.length === 0 ?
+				    "enter a key" :
+				    pressedKeys.join(' + ')}</i></b></h4>
+			</div>
 
 		</div>
 	    </div>
